@@ -6,19 +6,29 @@ import java.util.List;
 import biblioteka.interfejs.BibliotekaInterface;
 
 public class Biblioteka implements BibliotekaInterface {
-	
+
 	private List<Knjiga> knjige = new ArrayList<>();
 
 	@Override
 	public void dodajKnjigu(Knjiga knjiga) {
-		knjige.add(knjiga);
+		if (knjiga == null)
+			throw new NullPointerException("Knjiga ne sme biti null");
 
+		if (knjige.contains(knjiga))
+			throw new IllegalArgumentException("Knjiga vec postoji");
+
+		knjige.add(knjiga);
 	}
 
 	@Override
 	public void obrisiKnjigu(Knjiga knjiga) {
-		knjige.remove(knjiga);
+		if (knjiga == null)
+			throw new NullPointerException("Knjiga ne sme biti null");
 
+		if (!knjige.contains(knjiga))
+			throw new IllegalArgumentException("Knjiga ne postoji");
+
+		knjige.remove(knjiga);
 	}
 
 	@Override
@@ -28,14 +38,15 @@ public class Biblioteka implements BibliotekaInterface {
 
 	@Override
 	public List<Knjiga> pronadjiKnjigu(Autor autor, long isbn, String naslov, String izdavac) {
-		
-		if (autor==null && isbn<=0 && naslov==null && izdavac==null)
-			return null;
-		
-		List<Knjiga> rezultati = new ArrayList<>();
-		
-		for(Knjiga k: knjige) {
-			if(k.getNaslov().toLowerCase().contains(naslov.toLowerCase())) {
+
+		if (autor == null && isbn <= 0 && naslov == null && izdavac == null) {
+			throw new IllegalArgumentException("Morate uneti bar neki kriterijum pretrage");
+		}
+
+		List<Knjiga> rezultati = new ArrayList<Knjiga>();
+
+		for (Knjiga k : knjige) {
+			if (k.getNaslov().toUpperCase().contains(naslov.toUpperCase())) {
 				rezultati.add(k);
 			}
 		}
